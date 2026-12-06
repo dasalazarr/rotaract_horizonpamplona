@@ -35,9 +35,35 @@ export interface Project {
     primaryText: string;
     note: string;
   };
+  /** Campañas con landing propia (p. ej. /navidad): la tarjeta y /proyectos/[slug] llevan allí. */
+  landing?: string;
+  /** Sustituye a la fila de presupuesto en la tarjeta (fechas, plazos…). */
+  highlight?: string;
 }
 
 export const projects: Project[] = [
+  {
+    // Campaña con landing propia en /navidad. Datos de la recogida en lib/navidad/config.ts.
+    name: 'Navidad Solidaria con la Fundación Gota de Leche',
+    slug: 'navidad-solidaria-gota-de-leche',
+    status: 'abierto',
+    statusLabel: 'Únete',
+    area: 'Infancia y familias',
+    ods: [
+      { number: 1, name: 'Fin de la Pobreza' },
+      { number: 2, name: 'Hambre Cero' },
+    ],
+    cover: '/navidad/cover-equipo.jpg',
+    tagline: 'Recogida de alimentación infantil, higiene, juguetes y ropa de abrigo nuevos en Pamplona',
+    excerpt: 'Del 10 al 20 de diciembre recogemos productos nuevos para las familias que acompaña la Fundación Gota de Leche. Elige tu punto de recogida, escríbenos por WhatsApp o acompáñanos el 15 de diciembre a ayudar.',
+    context: 'Recogida solidaria de Navidad organizada por Rotaract Horizon Pamplona junto a la Fundación Gota de Leche.',
+    objectives: [],
+    indicators: { budget: '—', budgetValue: 0, budgetExecutedPct: 0, peopleImpacted: '3 puntos', volunteers: '28' },
+    gallery: [],
+    cta: { primaryText: 'Quiero ayudar', note: '' },
+    landing: '/navidad',
+    highlight: '10–20 dic · Pamplona',
+  },
   {
     name: 'Proyecto 1 — mockup editable', // Nombre editable en content/projects.ts
     slug: 'proyecto-1-mockup-editable',

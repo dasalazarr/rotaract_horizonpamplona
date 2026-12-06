@@ -1,0 +1,2 @@
+/* Navidad Solidaria: reutiliza la capa editorial de la polio (polio.css) con fondo noche verde. */
+body:has(.navidad .pe), body:has(.navidad) { background: #050B08; }
