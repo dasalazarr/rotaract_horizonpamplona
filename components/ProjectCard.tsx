@@ -10,6 +10,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  // Las campañas con landing propia (p. ej. /navidad) enlazan directamente a ella.
+  const href = project.landing ?? `/proyectos/${project.slug}`;
   return (
     <article
       id={`project-card-${project.slug}`}
@@ -17,7 +19,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       {/* 16:10 Cover image */}
       <Link
-        href={`/proyectos/${project.slug}`}
+        href={href}
         className="relative aspect-[16/10] w-full overflow-hidden bg-paper-soft block focus:outline-none"
         tabIndex={-1}
       >
@@ -54,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {project.area}
           </span>
 
-          <Link href={`/proyectos/${project.slug}`} className="block group-hover:text-accent transition-colors">
+          <Link href={href} className="block group-hover:text-accent transition-colors">
             <h3 className="font-display text-2xl font-normal text-ink mb-2.5 leading-snug">
               {project.name}
             </h3>
@@ -64,13 +66,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {project.excerpt}
           </p>
 
-          {/* Meta row: Presupuesto · mockup and impact */}
+          {/* Meta row: Presupuesto · mockup and impact (o la fecha, en campañas) */}
           <div className="py-3 px-4 rounded-xl bg-ink/5 border border-line flex items-center justify-between text-xs text-muted mb-4">
-            <div className="flex items-center gap-1.5">
-              <span className="text-ink font-medium">Presupuesto:</span>
-              <span className="text-accent-deep font-semibold">{project.indicators.budget}</span>
-              <span className="text-muted/70">(mockup)</span>
-            </div>
+            {project.highlight ? (
+              <span className="text-accent-deep font-semibold">{project.highlight}</span>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <span className="text-ink font-medium">Presupuesto:</span>
+                <span className="text-accent-deep font-semibold">{project.indicators.budget}</span>
+                <span className="text-muted/70">(mockup)</span>
+              </div>
+            )}
             <div className="flex items-center gap-1">
               <Users className="w-3.5 h-3.5 text-muted" />
               <span>{project.indicators.peopleImpacted}</span>
@@ -80,13 +86,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="pt-4 border-t border-line flex items-center justify-between">
           <Link
-            href={`/proyectos/${project.slug}`}
+            href={href}
             className="inline-flex items-center text-sm font-medium text-accent-deep group-hover:opacity-70 transition-opacity"
           >
-            Ver proyecto
+            {project.landing ? project.cta.primaryText : 'Ver proyecto'}
             <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
-          <span className="text-xs text-muted">{project.indicators.volunteers} voluntarios</span>
+          <span className="text-xs text-muted">{project.landing ? 'Voluntariado abierto' : `${project.indicators.volunteers} voluntarios`}</span>
         </div>
       </div>
     </article>

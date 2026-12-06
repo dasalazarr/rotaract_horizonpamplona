@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 /**
- * Protege el CRM de la campaña (/polio/admin y su API) con autenticación básica.
+ * Protege los CRM de campaña (/polio/admin, /navidad/admin y sus API) con autenticación básica.
  * Credenciales en variables de entorno: POLIO_ADMIN_USER y POLIO_ADMIN_PASSWORD.
  * Las rutas de la API vuelven a comprobarlo en el servidor.
  */
@@ -29,5 +29,8 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/polio/admin/:path*', '/polio/admin', '/api/polio/admin/:path*'],
+  matcher: [
+    '/polio/admin/:path*', '/polio/admin', '/api/polio/admin/:path*',
+    '/navidad/admin/:path*', '/navidad/admin', '/api/navidad/admin/:path*',
+  ],
 };

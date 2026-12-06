@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Target, Users, Coins, Sparkles } from 'lucide-react';
@@ -63,6 +63,9 @@ export default async function ProjectDetailPage({
   if (!project) {
     notFound();
   }
+
+  // Las campañas viven en su landing propia, que es el enlace que se comparte.
+  if (project.landing) permanentRedirect(project.landing);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-24 sm:pb-16 space-y-16">

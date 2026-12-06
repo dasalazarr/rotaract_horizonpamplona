@@ -9,8 +9,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         // La miniatura de WhatsApp debe poder leerse aunque /api/ esté bloqueado.
-        allow: ['/', '/api/polio/og'],
-        disallow: ['/miembros', '/api/', '/polio/admin', '/polio/baja'],
+        allow: ['/', '/api/polio/og', '/api/navidad/og'],
+        disallow: ['/miembros', '/api/', '/polio/admin', '/polio/baja', '/navidad/admin', '/navidad/baja'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/eventos',
     '/dona',
     '/polio',
+    '/navidad',
     '/legal/aviso-legal',
     '/legal/privacidad',
     '/legal/cookies',
@@ -32,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const projectRoutes = projects.map((project) => ({
+  const projectRoutes = projects.filter((p) => !p.landing).map((project) => ({
     url: `${baseUrl}/proyectos/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
