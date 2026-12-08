@@ -24,7 +24,7 @@ export default function NavidadPrivacyPage() {
       <p>Nombre, número de WhatsApp, correo electrónico (opcional), formas de ayudar elegidas, lo que piensas donar y el punto de recogida elegido, los turnos de voluntariado y, si ofreces un local, el nombre y la dirección del comercio. También el origen de la visita (parámetros de campaña) y la fecha y versión del consentimiento. Guardamos un identificador cifrado de la IP como prueba del consentimiento, no la IP en claro.</p>
 
       <H>Para qué</H>
-      <p>Organizar la recogida solidaria de Navidad 2026 con la Fundación Gota de Leche (puntos de recogida, turnos de voluntariado y comunicación de resultados) y escribirte sobre ella por WhatsApp y, si lo facilitas, por correo.</p>
+      <p>Organizar la recogida solidaria de Navidad 2026 con La Gota de Leche Pamplona (puntos de recogida, turnos de voluntariado y comunicación de resultados) y escribirte sobre ella por WhatsApp y, si lo facilitas, por correo.</p>
       <p className="mt-3">Si compartes tu enlace personal de invitación, la vista previa de ese enlace muestra tu nombre de pila a quienes lo reciban. No se muestra ningún otro dato.</p>
 
       <H>Legitimación</H>
