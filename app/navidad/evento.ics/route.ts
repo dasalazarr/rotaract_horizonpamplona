@@ -19,7 +19,7 @@ export function GET() {
     'BEGIN:VEVENT', 'UID:navidad-2026@horizonpamplona', `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${day(navidadDates.start)}`, `DTEND;VALUE=DATE:${day(navidadDates.end, 1)}`,
     `SUMMARY:Recogida solidaria de Navidad · ${navidadCampaign.partner}`,
-    `DESCRIPTION:Lleva tu donación (productos nuevos) a un punto de recogida antes del cierre. Puntos y horarios: ${url}#puntos`,
+    `DESCRIPTION:Lleva tu donación (valor máximo 25 €) en Paseo de Buztintxuri, 20 (31012 Pamplona) antes del 23 de diciembre. Más info: ${url}`,
     `URL:${url}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Queda poco para el cierre de la recogida solidaria', 'TRIGGER;RELATED=END:-P1DT4H', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',

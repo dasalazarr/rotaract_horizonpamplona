@@ -17,10 +17,10 @@ interface Data {
 }
 
 const PRESETS = {
-  confirmacion: { label: 'Confirmación', text: 'Hola {nombre}, ¡gracias por sumarte a la Navidad Solidaria con la Fundación Gota de Leche! Tu punto: {punto} ({horario}). Recuerda: productos nuevos o sin abrir, hasta el 20 de diciembre.\n\nInvita a quien quieras con tu enlace: {enlace}\n\nPara no recibir más mensajes: {baja}' },
-  recordatorio: { label: 'Recordatorio de cierre', text: 'Hola {nombre}, ¡quedan pocos días! La recogida para la Fundación Gota de Leche cierra el domingo 20 de diciembre. Tu punto: {punto} ({horario}). ¡Gracias!\n\nBaja: {baja}' },
+  confirmacion: { label: 'Confirmación', text: 'Hola {nombre}, ¡gracias por sumarte a la Navidad Solidaria con La Gota de Leche Pamplona! Tu punto: {punto} ({horario}). Recuerda: productos de hasta 25 €, hasta el 23 de diciembre.\n\nInvita a quien quieras con tu enlace: {enlace}\n\nPara no recibir más mensajes: {baja}' },
+  recordatorio: { label: 'Recordatorio de cierre', text: 'Hola {nombre}, ¡quedan pocos días! La recogida para La Gota de Leche Pamplona cierra el miércoles 23 de diciembre. Tu punto: {punto} ({horario}). ¡Gracias!\n\nBaja: {baja}' },
   voluntario: { label: 'Confirmación de turno', text: 'Hola {nombre}, gracias por apuntarte como voluntario en la Navidad Solidaria. Tus turnos: {turnos}. Te confirmamos el punto de encuentro en breve.\n\nBaja: {baja}' },
-  gracias: { label: 'Agradecimiento', text: 'Hola {nombre}, ¡lo hemos conseguido! Mira todo lo que hemos entregado a la Fundación Gota de Leche gracias a ti: {web}\n\nBaja: {baja}' },
+  gracias: { label: 'Agradecimiento', text: 'Hola {nombre}, ¡lo hemos conseguido! Mira todo lo que hemos entregado a La Gota de Leche Pamplona gracias a ti: {web}\n\nBaja: {baja}' },
 } as const;
 type PresetId = keyof typeof PRESETS;
 

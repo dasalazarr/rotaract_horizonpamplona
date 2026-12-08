@@ -1,10 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { NavidadLanding } from '@/components/navidad/NavidadLanding';
 import { navidadStore } from '@/lib/navidad/store';
-import { navidadCampaign, navidadDates, visita, type CampaignMode, type Resultados } from '@/lib/navidad/config';
+import { navidadCampaign, navidadDates, lugarRecogida, type CampaignMode, type Resultados } from '@/lib/navidad/config';
 import { getSiteUrl } from '@/lib/site-url';
 
 export const dynamic = 'force-dynamic';
+
+export const viewport: Viewport = { themeColor: '#F5E9CF', colorScheme: 'light' };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -36,13 +38,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const [{ mode }, inviter] = await Promise.all([campaignState(), inviterName(ref)]);
 
   const title = inviter
-    ? `${inviter} te invita · Navidad Solidaria con la Fundación Gota de Leche`
+    ? `${inviter} te invita · Recogida solidaria con La Gota de Leche Pamplona`
     : mode === 'gracias'
       ? 'Gracias, Pamplona · Navidad Solidaria 2026'
-      : `Esta Navidad, con una gota de leche · ${navidadDates.rangeLabel}, Pamplona`;
+      : `Recogida solidaria · Esta Navidad, cada gesto cuenta · ${navidadDates.rangeLabel}`;
   const description = mode === 'gracias'
-    ? 'Mira todo lo que hemos entregado juntos a la Fundación Gota de Leche.'
-    : `${navidadDates.longLabel} recogemos alimentación infantil, higiene, juguetes y ropa de abrigo nuevos para la Fundación Gota de Leche. Mira qué llevar, elige tu punto o acompáñanos el ${visita.shortLabel}.`;
+    ? 'Mira todo lo que hemos entregado juntos a La Gota de Leche Pamplona.'
+    : `Dona pañales, champú, peines, perfumes o productos para el hogar (máx. 25 €) para La Gota de Leche Pamplona. Hasta el 23 de diciembre en ${lugarRecogida.calle}, Pamplona.`;
   // La URL cambia con la fase y el referido: WhatsApp cachea la miniatura por URL.
   const image = `/api/navidad/og-image?${new URLSearchParams({ ...(inviter && ref ? { ref } : { m: mode }), v: navidadCampaign.ogVersion })}`;
   const url = inviter && ref ? `/navidad?ref=${encodeURIComponent(ref)}` : '/navidad';

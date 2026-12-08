@@ -9,15 +9,18 @@
 export const navidadCampaign = {
   name: 'Navidad Solidaria',
   year: 2026,
-  partner: 'Fundación Gota de Leche',
+  partner: 'La Gota de Leche Pamplona',
   organizer: 'Rotaract Horizon Pamplona',
+  partnerDescription: 'asociación benéfica sin ánimo de lucro que apoya a las familias de la comarca en situación de vulnerabilidad',
+  maxValue: '25 €', // valor máximo de los productos donados (flyer)
+  siteLabel: 'rotaract-horizonpamplona.vercel.app',
   hashtag: '#NavidadGotaDeLeche',
   goal: 200, // personas apuntadas
   counterThreshold: 20, // por debajo, el contador invita en lugar de mostrar la cifra
   shareText:
-    'Esta Navidad recogemos alimentación infantil, higiene, juguetes y ropa de abrigo para la Fundación Gota de Leche (Pamplona, 10–20 dic). Mira qué llevar y dónde:',
+    'Recogida solidaria: esta Navidad, cada gesto cuenta. Dona pañales, champú, peines, perfumes o productos del hogar para La Gota de Leche Pamplona antes del 23 de diciembre. Mira qué llevar y dónde:',
   // Sube la versión si cambias la miniatura: WhatsApp la cachea por URL.
-  ogVersion: 'v2',
+  ogVersion: 'v3',
   // POR CONFIRMAR: Bizum o cuenta de la Fundación para donar dinero. null = no se muestra.
   donationUrl: null as string | null,
   // POR CONFIRMAR: móvil del club para «Escríbenos», con prefijo y sin espacios ni «+» (p. ej. '34612345678').
@@ -25,33 +28,28 @@ export const navidadCampaign = {
   whatsapp: null as string | null,
 };
 
-// Día en que vamos a la Fundación a ayudar y en el que invitamos a acompañarnos.
-// POR CONFIRMAR: hora y lugar exactos.
-export const visita = {
-  dateLabel: 'Martes 15 de diciembre',
-  shortLabel: '15 dic',
-  hora: null as string | null,
-  lugar: null as string | null,
-  text: 'Vamos a la Fundación Gota de Leche a echar una mano: clasificar lo recogido y preparar los lotes con su equipo.',
-};
+// Visita al almacén de la asociación (opcional; no figura en el cartel). null = no se muestra.
+export const visita = null as null | { dateLabel: string; shortLabel: string; hora: string | null; lugar: string | null; text: string };
 
 /** Enlace a WhatsApp del club con un mensaje ya escrito. */
 export const contactLink = (text: string) =>
   `https://wa.me/${navidadCampaign.whatsapp ?? ''}?text=${encodeURIComponent(text)}`;
 
-// POR CONFIRMAR: fechas de la recogida.
+// Fuente: cartel oficial. Fecha límite 23 de diciembre.
 export const navidadDates = {
-  start: '2026-12-10T10:00:00+01:00', // apertura de los puntos
-  end: '2026-12-20T20:00:00+01:00', // último día para entregar
-  rangeLabel: '10–20 dic',
-  longLabel: 'Del 10 al 20 de diciembre',
-  milestones: [
-    { date: 'Jue 10 dic', text: 'Abren los puntos de recogida.' },
-    { date: 'Mar 15 dic', text: 'Vamos a ayudar a la Fundación. Acompáñanos.' },
-    { date: 'Dom 20 dic', text: 'Último día para entregar donaciones.' },
-    { date: 'Lun 21 dic', text: 'Clasificación y empaquetado con voluntarios.' },
-    { date: 'Mar 22 dic', text: 'Entrega a la Fundación Gota de Leche.' },
-  ],
+  start: '2026-12-08T09:00:00+01:00', // ya abierta al publicar
+  end: '2026-12-23T23:59:00+01:00', // último día para entregar
+  endLabel: '23 de diciembre',
+  rangeLabel: 'hasta el 23 dic',
+  longLabel: 'Hasta el 23 de diciembre',
+};
+
+// Punto de recogida (cartel oficial).
+export const lugarRecogida = {
+  nombre: 'Punto de recogida',
+  calle: 'Paseo de Buztintxuri, 20',
+  cp: '31012 Pamplona',
+  direccion: 'Paseo de Buztintxuri, 20, 31012 Pamplona',
 };
 
 export type CampaignMode = 'convocatoria' | 'recogida' | 'gracias';
@@ -70,37 +68,21 @@ export const INTERESTS = [
 ] as const;
 export type InterestId = (typeof INTERESTS)[number]['id'];
 
-// POR CONFIRMAR con la Fundación: qué se recoge.
+// Fuente: cartel oficial — «¿Qué puedes donar?».
 export const CATEGORIAS = [
-  { id: 'alimentacion', label: 'Alimentación infantil', text: 'Leche de continuación, papillas y potitos.' },
-  { id: 'higiene', label: 'Higiene del bebé', text: 'Pañales (tallas 3 a 6), toallitas, gel y crema.' },
-  { id: 'juguetes', label: 'Juguetes nuevos', text: 'Para 0 a 12 años, en su caja.' },
-  { id: 'abrigo', label: 'Ropa de abrigo nueva', text: 'Gorros, guantes, bufandas y pijamas, con etiqueta.' },
+  { id: 'panales', label: 'Pañales', text: '' },
+  { id: 'champu-infantil', label: 'Champú infantil', text: '' },
+  { id: 'champu-adultos', label: 'Champú para adultos', text: '' },
+  { id: 'peines', label: 'Peines', text: '' },
+  { id: 'perfumes', label: 'Perfumes', text: '' },
+  { id: 'hogar', label: 'Productos para el hogar', text: 'Limpieza, higiene, etc.' },
 ] as const;
-
-// POR CONFIRMAR con la Fundación.
-export const URGENTE = 'Pañales talla 5 y leche de continuación.';
-export const ACEPTAMOS = [
-  'Productos nuevos o sin abrir.',
-  'Alimentos con caducidad posterior a marzo de 2027.',
-  'Juguetes en su caja y adecuados a la edad.',
-  'Ropa nueva, con etiqueta.',
-];
-export const NO_ACEPTAMOS = [
-  'Productos abiertos, usados o caducados.',
-  'Ropa de segunda mano.',
-  'Juguetes bélicos o con piezas pequeñas para menores de 3 años.',
-  'Alimentos caseros, frescos o que necesiten frío.',
-];
 
 export type PuntoEstado = 'abierto' | 'lleno' | 'cerrado';
 export interface Punto { id: string; nombre: string; direccion: string; horario: string; estado: PuntoEstado }
 
-// POR CONFIRMAR: puntos reales. Para cerrar o marcar como lleno un punto, cambia `estado` y publica.
 export const PUNTOS: Punto[] = [
-  { id: 'p1', nombre: 'Punto 1 · por confirmar', direccion: 'Dirección por confirmar, Pamplona', horario: 'L–V 17:00–20:00 · S 10:00–14:00', estado: 'abierto' },
-  { id: 'p2', nombre: 'Punto 2 · por confirmar', direccion: 'Dirección por confirmar, Pamplona', horario: 'L–S 10:00–14:00', estado: 'abierto' },
-  { id: 'p3', nombre: 'Punto 3 · por confirmar', direccion: 'Dirección por confirmar, Pamplona', horario: 'En horario comercial', estado: 'abierto' },
+  { id: 'p1', nombre: lugarRecogida.nombre, direccion: lugarRecogida.direccion, horario: 'Hasta el 23 de diciembre', estado: 'abierto' },
 ];
 
 export interface Turno { id: string; nombre: string; cuando: string; plazas: number; activo: boolean }
