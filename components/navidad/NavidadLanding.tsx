@@ -32,7 +32,7 @@ const ALMACEN = [
 ];
 
 const FAQ = [
-  ['¿Qué puedo donar?', 'Pañales, champú infantil, champú para adultos, peines, perfumes y productos para el hogar (limpieza, higiene, etc.).'],
+  ['¿Qué puedo donar?', 'Pañales, champú infantil, champú para adultos, peines, perfumes y productos para el hogar (limpieza, higiene, etc.). Y cualquier otro producto de primera necesidad.'],
   ['¿Hay un límite de valor?', `Sí. El valor máximo de los productos es de ${navidadCampaign.maxValue}.`],
   ['¿Hasta cuándo puedo llevarlo?', `La fecha límite es el ${navidadDates.endLabel}.`],
   ['¿Dónde se entrega?', `En ${lugarRecogida.calle}, ${lugarRecogida.cp}.`],
@@ -108,9 +108,9 @@ function Logos({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   const lg = size === 'lg';
   return (
     <span className={`inline-flex items-center ${lg ? 'gap-6 sm:gap-10' : 'gap-3 sm:gap-4'}`}>
-      <Image src="/navidad/logo-rotaract.png" alt="Rotaract Pamplona" width={310} height={115} className={`w-auto ${lg ? 'h-14 sm:h-20' : 'h-8 sm:h-10'}`} />
+      <Image src="/navidad/logo-rotaract.png" alt="Rotaract Pamplona" width={365} height={180} className={`w-auto ${lg ? 'h-14 sm:h-20' : 'h-8 sm:h-10'}`} />
       <span className={`w-px bg-[var(--nv-red)]/40 ${lg ? 'h-14 sm:h-20' : 'h-8 sm:h-10'}`} aria-hidden="true" />
-      <Image src="/navidad/logo-gota.png" alt="La Gota de Leche Pamplona, asociación benéfica" width={216} height={214} className={`w-auto ${lg ? 'h-20 sm:h-28' : 'h-10 sm:h-12'}`} />
+      <Image src="/navidad/logo-gota.png" alt="La Gota de Leche Pamplona, asociación benéfica" width={138} height={182} className={`w-auto ${lg ? 'h-20 sm:h-28' : 'h-10 sm:h-12'}`} />
     </span>
   );
 }
@@ -175,8 +175,8 @@ export function NavidadLanding({ mode, inviter, resultados, siteUrl }: Props) {
       <main>
         {/* ------------------------------ HERO ----------------------------- */}
         <section className="nv-frame relative overflow-hidden">
-          <Holly className="absolute -left-2 -top-2 w-28 sm:w-44" />
-          <Holly className="absolute -right-2 -top-2 w-28 -scale-x-100 sm:w-44" />
+          <Holly className="absolute -left-2 top-14 w-24 sm:top-16 sm:w-40" />
+          <Holly className="absolute -right-2 top-14 w-24 -scale-x-100 sm:top-16 sm:w-40" />
           <Holly className="absolute -bottom-2 -left-2 w-24 -scale-y-100 sm:w-36" />
           <Holly className="absolute -bottom-2 -right-2 w-24 -scale-100 sm:w-36" />
 
@@ -251,6 +251,7 @@ export function NavidadLanding({ mode, inviter, resultados, siteUrl }: Props) {
                         </li>
                       ))}
                     </ul>
+                    <p className="mt-5 text-[18px] italic text-[var(--nv-ink)]/80">Y cualquier otro producto de primera necesidad.</p>
                   </Reveal>
                   <Reveal delay={0.1}>
                     <p className="mt-8 border-l-2 border-[var(--nv-red)] pl-4 text-[16px] leading-relaxed text-[var(--nv-ink)]/80">
@@ -359,9 +360,18 @@ export function NavidadLanding({ mode, inviter, resultados, siteUrl }: Props) {
             <Reveal delay={0.05}><Logos size="lg" /></Reveal>
             <Reveal delay={0.1}>
               <p className="text-[17px] leading-relaxed text-[var(--nv-ink)]/80">
-                <em>La Gota de Leche Pamplona</em> es una {navidadCampaign.partnerDescription}.
-                Rotaract Pamplona, el club de jóvenes de Rotary, organiza esta recogida para que la Navidad llegue también a quien lo tiene más difícil.
+                <em>La Gota de Leche Pamplona</em> es una asociación benéfica sin ánimo de lucro que arropa a las familias de la comarca de Pamplona
+                en situación de vulnerabilidad alimentaria, para que niños y niñas crezcan con bienestar.
+                Rotaract es un club de jóvenes voluntarios, impulsado por Rotary, que une servicio a la comunidad, liderazgo y amistad.
               </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <figure className="max-w-xl border-t border-[var(--nv-red)]/25 pt-6">
+                <blockquote className="nv-display text-[24px] italic leading-snug text-[var(--nv-green)] sm:text-[28px]">
+                  «Todos los niños y niñas tienen derecho a crecer en un ambiente de felicidad, amor y comprensión.»
+                </blockquote>
+                <figcaption className={`mt-3 text-[14px] ${RED}`}>Convención de los Derechos del Niño · ONU, 1989</figcaption>
+              </figure>
             </Reveal>
           </div>
         </section>
