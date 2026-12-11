@@ -17,7 +17,7 @@ body:has(.nv) { background: #F5E9CF; }
   color-scheme: light;
   font-family: var(--font-nv-body), Georgia, serif;
 }
-.nv .nv-display { font-family: var(--font-nv-display), 'Times New Roman', serif; }
+.nv .nv-display, .polio .nv .nv-display { font-family: var(--font-nv-display), 'Times New Roman', serif; }
 .nv .nv-logo { mix-blend-mode: multiply; }
 
 /* Marco fino como el del cartel */

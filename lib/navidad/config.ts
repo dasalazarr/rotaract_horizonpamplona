@@ -23,9 +23,10 @@ export const navidadCampaign = {
   ogVersion: 'v3',
   // POR CONFIRMAR: Bizum o cuenta de la Fundación para donar dinero. null = no se muestra.
   donationUrl: null as string | null,
-  // POR CONFIRMAR: móvil del club para «Escríbenos», con prefijo y sin espacios ni «+» (p. ej. '34612345678').
-  // null = el botón abre WhatsApp para elegir contacto y se marca como pendiente.
-  whatsapp: null as string | null,
+  // Móvil del club para «Escríbenos», con prefijo y sin espacios ni «+». null = no se muestra.
+  whatsapp: '34600378159' as string | null,
+  whatsappLabel: '+34 600 378 159',
+  whatsappMessage: 'Quisiera colaborar con Rotaract y la Fundación Gota de Leche 🎁',
 };
 
 // Visita al almacén de la asociación (opcional; no figura en el cartel). null = no se muestra.
