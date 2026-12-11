@@ -212,15 +212,16 @@ export function NavidadLanding({ mode, inviter, resultados, siteUrl }: Props) {
                 </div>
 
                 <div role="timer" aria-label={`Quedan ${cd.d} días, ${cd.h} horas y ${cd.m} minutos para el cierre`} className="mt-14">
-                  <p className={`nv-display text-[20px] italic ${RED}`}>{cd.done ? 'La recogida ha terminado' : `Quedan para el ${navidadDates.endLabel}`}</p>
+                  <p className={`nv-display text-[22px] italic ${RED}`}>{cd.done ? 'La recogida ha terminado' : 'Quedan'}</p>
                   <div className="mt-3 flex items-end justify-center gap-6 sm:gap-9" aria-hidden="true">
                     {[[cd.d, 'días'], [cd.h, 'horas'], [cd.m, 'min'], [cd.s, 'seg']].map(([v, l]) => (
                       <div key={l}>
-                        <p className="nv-display text-[44px] font-semibold leading-none tabular-nums text-[var(--nv-green)] sm:text-[60px]">{v}</p>
+                        <p className="nv-display text-[44px] font-semibold leading-none lining-nums tabular-nums text-[var(--nv-green)] sm:text-[60px]">{v}</p>
                         <p className="mt-2 text-[12px] uppercase tracking-[0.18em] text-[var(--nv-ink)]/60">{l}</p>
                       </div>
                     ))}
                   </div>
+                  {!cd.done && <p className={`nv-display mt-4 text-[22px] italic ${RED}`}>para el {navidadDates.endLabel}</p>}
                 </div>
               </>
             )}
@@ -342,7 +343,7 @@ export function NavidadLanding({ mode, inviter, resultados, siteUrl }: Props) {
                     <Reveal delay={0.06} className="flex flex-col rounded-3xl border border-[var(--nv-red)]/25 bg-[var(--nv-paper)]/70 p-7 sm:p-9">
                       <h3 className="nv-display text-[28px] font-semibold leading-tight text-[var(--nv-green)]">¿Dudas? Escríbenos</h3>
                       <p className="mt-3 flex-1 text-[16px] leading-relaxed text-[var(--nv-ink)]/75">Qué traer, cómo llegar o si no puedes acercarte: te contestamos nosotros.</p>
-                      <Button href={contactLink('Hola, quiero ayudar en la recogida solidaria de Navidad con La Gota de Leche Pamplona.')} external className="mt-7">
+                      <Button href={contactLink(navidadCampaign.whatsappMessage)} external className="mt-7">
                         <MessageCircle className="size-4" />Escribir por WhatsApp
                       </Button>
                     </Reveal>
